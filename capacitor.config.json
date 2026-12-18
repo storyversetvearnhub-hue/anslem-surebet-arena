@@ -1,0 +1,8 @@
+{
+  "appId": "com.anslem.surebetarena",
+  "appName": "Anslem SureBet Arena",
+  "webDir": "www",
+  "server": {
+    "androidScheme": "https"
+  }
+}
