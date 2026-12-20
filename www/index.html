@@ -32,14 +32,8 @@ body {
     font-size:15px
 }
 
-button,input,select {
-    font:inherit
-}
-
-button {
-    cursor:pointer;
-    border:none
-}
+button,input,select {font:inherit}
+button {cursor:pointer;border:none}
 
 header {
     background:rgba(5,20,15,.96);
@@ -59,8 +53,20 @@ header {
     font-weight:900
 }
 
-.logo span {
-    color:white
+.logo span {color:white}
+
+.header-actions {
+    display:flex;
+    gap:8px;
+    align-items:center
+}
+
+.refresh-btn {
+    background:#20d47b;
+    color:#052115;
+    padding:10px 13px;
+    border-radius:9px;
+    font-weight:bold
 }
 
 .logout {
@@ -98,19 +104,9 @@ header {
     min-width:145px
 }
 
-.android-download {
-    background:#20d47b;
-    color:#052115
-}
-
-.ios-download {
-    background:#fff;
-    color:#111
-}
-
-.download-btn:active {
-    transform:scale(.97)
-}
+.android-download {background:#20d47b;color:#052115}
+.ios-download {background:#fff;color:#111}
+.download-btn:active {transform:scale(.97)}
 
 .card {
     background:linear-gradient(145deg,#123326,#0d241c);
@@ -129,44 +125,14 @@ header {
     margin-bottom:16px
 }
 
-.hero h1 {
-    font-size:23px;
-    margin-bottom:8px
-}
-
-.hero p {
-    color:#c1d9cb;
-    line-height:1.5
-}
-
-h2 {
-    font-size:19px;
-    margin-bottom:13px
-}
-
-h3 {
-    font-size:16px;
-    margin-bottom:9px
-}
-
-p {
-    line-height:1.6
-}
-
-.muted {
-    color:var(--muted);
-    font-size:13px
-}
-
-.green {
-    color:var(--green);
-    font-weight:bold
-}
-
-.red {
-    color:var(--red);
-    font-weight:bold
-}
+.hero h1 {font-size:23px;margin-bottom:8px}
+.hero p {color:#c1d9cb;line-height:1.5}
+h2 {font-size:19px;margin-bottom:13px}
+h3 {font-size:16px;margin-bottom:9px}
+p {line-height:1.6}
+.muted {color:var(--muted);font-size:13px}
+.green {color:var(--green);font-weight:bold}
+.red {color:var(--red);font-weight:bold}
 
 .status-box {
     display:flex;
@@ -195,22 +161,10 @@ p {
     border:1px solid var(--border)
 }
 
-.tabs button.active {
-    background:var(--green);
-    color:#052115
-}
-
-.page {
-    display:none
-}
-
-.page.active {
-    display:block
-}
-
-.hidden {
-    display:none!important
-}
+.tabs button.active {background:var(--green);color:#052115}
+.page {display:none}
+.page.active {display:block}
+.hidden {display:none!important}
 
 label {
     display:block;
@@ -231,13 +185,8 @@ input,select {
     margin-bottom:5px
 }
 
-input:focus,select:focus {
-    border-color:var(--green)
-}
-
-input::placeholder {
-    color:#779285
-}
+input:focus,select:focus {border-color:var(--green)}
+input::placeholder {color:#779285}
 
 .primary {
     background:linear-gradient(135deg,#20d47b,#0eaa60);
@@ -249,10 +198,7 @@ input::placeholder {
     margin-top:12px
 }
 
-.primary:disabled {
-    opacity:.6;
-    cursor:not-allowed
-}
+.primary:disabled {opacity:.6;cursor:not-allowed}
 
 .secondary {
     background:#214a36;
@@ -286,9 +232,7 @@ input::placeholder {
     margin:14px 0
 }
 
-.bank p {
-    margin:6px 0
-}
+.bank p {margin:6px 0}
 
 .notice {
     background:rgba(255,180,60,.1);
@@ -328,21 +272,9 @@ input::placeholder {
     margin:10px 0
 }
 
-.fixture-teams {
-    font-weight:bold;
-    font-size:15px;
-    margin:7px 0
-}
-
-.fixture-date {
-    font-size:12px;
-    color:var(--muted)
-}
-
-.fixture-league {
-    font-size:12px;
-    color:var(--green)
-}
+.fixture-teams {font-weight:bold;font-size:15px;margin:7px 0}
+.fixture-date {font-size:12px;color:var(--muted)}
+.fixture-league {font-size:12px;color:var(--green)}
 
 hr {
     border:0;
@@ -350,31 +282,11 @@ hr {
     margin:16px 0
 }
 
-.auth-title {
-    text-align:center;
-    padding:22px 5px
-}
-
-.auth-title .ball {
-    font-size:45px;
-    margin-bottom:10px
-}
-
-.auth-title h1 {
-    color:var(--green);
-    font-size:27px
-}
-
-.auth-title p {
-    color:var(--muted);
-    margin-top:7px
-}
-
-.message {
-    font-size:13px;
-    margin-top:12px;
-    line-height:1.5
-}
+.auth-title {text-align:center;padding:22px 5px}
+.auth-title .ball {font-size:45px;margin-bottom:10px}
+.auth-title h1 {color:var(--green);font-size:27px}
+.auth-title p {color:var(--muted);margin-top:7px}
+.message {font-size:13px;margin-top:12px;line-height:1.5}
 
 /* CUSTOMER SUPPORT CHAT */
 
@@ -387,7 +299,7 @@ hr {
     padding:12px;
     margin:15px 0;
     display:flex;
-    flex-direction:column;
+    flex-direction:column
 }
 
 .chat-bubble {
@@ -396,47 +308,47 @@ hr {
     margin:8px 0;
     border-radius:12px;
     overflow-wrap:anywhere;
-    line-height:1.5;
+    line-height:1.5
 }
 
 .chat-user {
     background:#12683e;
     color:white;
     align-self:flex-end;
-    border-bottom-right-radius:3px;
+    border-bottom-right-radius:3px
 }
 
 .chat-admin {
     background:#214a36;
     color:white;
     align-self:flex-start;
-    border-bottom-left-radius:3px;
+    border-bottom-left-radius:3px
 }
 
 .chat-sender {
     font-weight:bold;
     font-size:12px;
     display:block;
-    margin-bottom:5px;
+    margin-bottom:5px
 }
 
 .chat-time {
     font-size:10px;
     color:#c1d9cb;
     display:block;
-    margin-top:7px;
+    margin-top:7px
 }
 
 .support-input-row {
     display:flex;
     gap:8px;
-    align-items:center;
+    align-items:center
 }
 
 .support-input-row input {
     flex:1;
     min-width:0;
-    margin:0;
+    margin:0
 }
 
 .support-send {
@@ -444,7 +356,7 @@ hr {
     color:#052115;
     padding:14px 18px;
     border-radius:10px;
-    font-weight:bold;
+    font-weight:bold
 }
 
 .support-info {
@@ -452,7 +364,7 @@ hr {
     border:1px solid rgba(32,212,123,.2);
     padding:12px;
     border-radius:10px;
-    margin-bottom:12px;
+    margin-bottom:12px
 }
 
 footer {
@@ -464,13 +376,8 @@ footer {
 }
 
 @media(min-width:600px) {
-    .container {
-        padding:22px
-    }
-
-    .hero h1 {
-        font-size:27px
-    }
+    .container {padding:22px}
+    .hero h1 {font-size:27px}
 }
 </style>
 </head>
@@ -479,13 +386,15 @@ footer {
 
 <header>
     <div class="logo">⚽ SUREBET <span>ARENA</span></div>
-    <button id="logoutBtn" class="logout hidden">Logout</button>
+    <div class="header-actions">
+        <button id="refreshAppBtn" class="refresh-btn" type="button">↻ Refresh</button>
+        <button id="logoutBtn" class="logout hidden">Logout</button>
+    </div>
 </header>
 
 <div class="container">
 
 <div class="app-downloads">
-
     <a class="download-btn android-download"
        href="https://github.com/storyversetvearnhub-hue/anslem-surebet-arena/releases/download/v1/app-debug.apk">
        🤖 Android Download
@@ -495,10 +404,7 @@ footer {
     onclick="alert('🍎 SureBet Arena for iPhone (iOS) will be available soon. Stay tuned!')">
     🍎 iPhone – Coming Soon
     </button>
-
 </div>
-
-<!-- AUTHENTICATION -->
 
 <section id="authSection">
 
@@ -510,60 +416,42 @@ footer {
 
 <div class="card">
     <h2>Create Account</h2>
-
     <form id="registerForm">
-
         <label>Full Name</label>
-        <input id="registerName" type="text"
-        placeholder="Enter your full name" required>
+        <input id="registerName" type="text" placeholder="Enter your full name" required>
 
         <label>Phone Number</label>
-        <input id="registerPhone" type="tel"
-        placeholder="Enter phone number" required>
+        <input id="registerPhone" type="tel" placeholder="Enter phone number" required>
 
         <label>Email Address</label>
-        <input id="registerEmail" type="email"
-        placeholder="Enter email address" required>
+        <input id="registerEmail" type="email" placeholder="Enter email address" required>
 
         <label>Password</label>
-        <input id="registerPassword" type="password"
-        minlength="6" placeholder="Minimum 6 characters" required>
+        <input id="registerPassword" type="password" minlength="6" placeholder="Minimum 6 characters" required>
 
-        <button class="primary" type="submit" id="registerBtn">
-            CREATE ACCOUNT
-        </button>
-
+        <button class="primary" type="submit" id="registerBtn">CREATE ACCOUNT</button>
     </form>
 </div>
 
 <div class="card">
     <h2>Welcome Back</h2>
-
     <form id="loginForm">
-
         <label>Email Address</label>
         <input id="loginEmail" type="email" required>
 
         <label>Password</label>
         <input id="loginPassword" type="password" required>
 
-        <button class="primary" type="submit" id="loginBtn">
-            LOGIN
-        </button>
-
+        <button class="primary" type="submit" id="loginBtn">LOGIN</button>
     </form>
 </div>
 
 </section>
 
-<!-- USER DASHBOARD -->
-
 <section id="dashboardSection" class="hidden">
 
 <div class="hero">
-
     <h1>Welcome, <span id="welcomeName">User</span> 👋</h1>
-
     <p>Welcome to your SureBet Arena dashboard.</p>
 
     <div class="status-box">
@@ -580,11 +468,9 @@ footer {
         <span>Expiry</span>
         <strong id="expiryDate">Not active</strong>
     </div>
-
 </div>
 
 <nav class="tabs">
-
     <button class="active" data-page="dashboardPage">🏠 Home</button>
     <button data-page="subscriptionPage">💳 Plans</button>
     <button data-page="paymentPage">💰 Payment</button>
@@ -592,25 +478,18 @@ footer {
     <button data-page="vipPage">👑 VIP</button>
     <button data-page="accountPage">👤 Account</button>
     <button data-page="supportPage">💬 Support</button>
-
 </nav>
-
-<!-- HOME -->
 
 <div id="dashboardPage" class="page active">
 
     <div class="card">
         <h2>Dashboard Overview</h2>
         <p>Welcome to SureBet Arena.</p>
-        <p class="muted">
-            Choose a subscription plan to access our football predictions.
-        </p>
+        <p class="muted">Choose a subscription plan to access our football predictions.</p>
     </div>
 
     <div class="card">
-
         <h2>🎁 Invite Friends & Earn VIP</h2>
-
         <p>Invite friends to SureBet Arena and earn free VIP access.</p>
 
         <div class="status-box">
@@ -631,117 +510,73 @@ footer {
         <label>Your Referral Link</label>
         <input id="referralLink" type="text" readonly>
 
-        <button class="primary" id="copyReferralBtn">
-            COPY REFERRAL LINK
-        </button>
-
-        <button class="secondary" id="shareReferralBtn">
-            SHARE WITH FRIENDS
-        </button>
-
+        <button class="primary" id="copyReferralBtn">COPY REFERRAL LINK</button>
+        <button class="secondary" id="shareReferralBtn">SHARE WITH FRIENDS</button>
         <p id="referralMessage" class="message"></p>
 
         <hr>
-
         <h3>My Referral Rewards</h3>
-        <div id="referralRewardHistory" class="muted">
-            Loading rewards...
-        </div>
+        <div id="referralRewardHistory" class="muted">Loading rewards...</div>
 
-        <p class="muted">
-            Every 5 successful referrals qualifies you for 2 free VIP days.
-            Rewards must be approved by the administrator.
-        </p>
-
+        <p class="muted">Every 5 successful referrals qualifies you for 2 free VIP days. Rewards must be approved by the administrator.</p>
     </div>
 
     <div class="card">
-
         <h3>Our Services</h3>
-
         <p>⚽ Standard football predictions</p>
         <p>👑 VIP football predictions</p>
         <p>📅 Free football fixtures</p>
         <p>💳 Subscription plans</p>
         <p>📋 Payment history</p>
         <p>💬 Customer support</p>
-
     </div>
 
     <div class="card">
-
         <h3>Free Football Fixture Centre</h3>
-
-        <p class="muted">
-            Upcoming fixtures from a public football dataset.
-        </p>
-
-        <button class="secondary" id="homeFixturesBtn">
-            VIEW UPCOMING FIXTURES
-        </button>
-
+        <p class="muted">Upcoming fixtures from a public football dataset.</p>
+        <button class="secondary" id="homeFixturesBtn">VIEW UPCOMING FIXTURES</button>
     </div>
-
 </div>
 
-<!-- SUBSCRIPTION -->
-
 <div id="subscriptionPage" class="page">
-
     <div class="card">
-
         <h2>Choose Your Subscription</h2>
 
         <div class="plan">
             <h3>Daily Plan</h3>
             <div class="plan-price">₦1,000</div>
             <p class="muted">Access for 1 day</p>
-            <button class="primary choosePlan" data-plan="Daily">
-                SELECT DAILY
-            </button>
+            <button class="primary choosePlan" data-plan="Daily">SELECT DAILY</button>
         </div>
 
         <div class="plan">
             <h3>Weekly Plan</h3>
             <div class="plan-price">₦3,000</div>
             <p class="muted">Access for 7 days</p>
-            <button class="primary choosePlan" data-plan="Weekly">
-                SELECT WEEKLY
-            </button>
+            <button class="primary choosePlan" data-plan="Weekly">SELECT WEEKLY</button>
         </div>
 
         <div class="plan">
             <h3>Monthly Plan</h3>
             <div class="plan-price">₦8,000</div>
             <p class="muted">Access for 30 days</p>
-            <button class="primary choosePlan" data-plan="Monthly">
-                SELECT MONTHLY
-            </button>
+            <button class="primary choosePlan" data-plan="Monthly">SELECT MONTHLY</button>
         </div>
 
         <div class="plan">
             <h3>👑 VIP Plan</h3>
             <div class="plan-price">₦9,000</div>
             <p class="muted">VIP access for 30 days</p>
-            <button class="primary choosePlan" data-plan="VIP">
-                SELECT VIP
-            </button>
+            <button class="primary choosePlan" data-plan="VIP">SELECT VIP</button>
         </div>
-
     </div>
-
 </div>
 
-<!-- PAYMENT -->
-
 <div id="paymentPage" class="page">
-
     <div class="card">
-
         <h2>Make Payment</h2>
 
         <label>Selected Plan</label>
-
         <select id="paymentPlan">
             <option value="Daily">Daily</option>
             <option value="Weekly">Weekly</option>
@@ -750,22 +585,15 @@ footer {
         </select>
 
         <label>Payment Amount</label>
-
         <input id="paymentAmount" type="text" readonly value="₦1,000">
 
         <hr>
-
         <h3>Bank Transfer Details</h3>
 
         <div class="bank">
-
             <p>Bank Name: <strong>OPay</strong></p>
             <p>Account Number: <strong>6587578800</strong></p>
-
-            <button type="button" class="secondary" id="copyAccountBtn">
-                COPY ACCOUNT NUMBER
-            </button>
-
+            <button type="button" class="secondary" id="copyAccountBtn">COPY ACCOUNT NUMBER</button>
         </div>
 
         <div class="notice">
@@ -774,100 +602,50 @@ footer {
         </div>
 
         <form id="paymentForm">
-
             <label>OPay Transaction Reference</label>
-            <input type="text" id="transactionReference"
-            maxlength="100" required>
+            <input type="text" id="transactionReference" maxlength="100" required>
 
             <label>Payment Date</label>
             <input type="date" id="paymentDate" required>
 
             <label>Payment Description (Optional)</label>
-            <input type="text" id="paymentDescription"
-            maxlength="200">
+            <input type="text" id="paymentDescription" maxlength="200">
 
-            <button type="submit" class="primary" id="submitPaymentBtn">
-                SUBMIT PAYMENT
-            </button>
-
+            <button type="submit" class="primary" id="submitPaymentBtn">SUBMIT PAYMENT</button>
         </form>
 
         <p id="paymentMessage" class="message"></p>
-
-        <p class="muted">
-            Your payment will remain pending until an administrator verifies it.
-        </p>
-
+        <p class="muted">Your payment will remain pending until an administrator verifies it.</p>
     </div>
-
 </div>
-
-<!-- STANDARD PREDICTIONS -->
 
 <div id="standardPage" class="page">
-
     <div class="card">
-
         <h2>⚽ Standard Predictions</h2>
-
-        <p class="muted">
-            Available to users with an active subscription.
-        </p>
-
-        <div id="standardPredictions">
-            Checking subscription...
-        </div>
-
+        <p class="muted">Available to users with an active subscription.</p>
+        <div id="standardPredictions">Checking subscription...</div>
     </div>
 
     <div class="card">
-
         <h2>📅 Free Automatic Fixtures</h2>
-
-        <p class="muted">
-            Upcoming fixtures from OpenFootball.
-        </p>
-
-        <button class="secondary" id="refreshFixturesBtn">
-            REFRESH FIXTURES
-        </button>
-
-        <p id="fixtureStatus" class="message muted">
-            Fixtures have not been loaded yet.
-        </p>
-
+        <p class="muted">Upcoming fixtures from OpenFootball.</p>
+        <button class="secondary" id="refreshFixturesBtn">REFRESH FIXTURES</button>
+        <p id="fixtureStatus" class="message muted">Fixtures have not been loaded yet.</p>
         <div id="freeFixtures"></div>
-
     </div>
-
 </div>
-
-<!-- VIP -->
 
 <div id="vipPage" class="page">
-
     <div class="card">
-
         <h2>👑 VIP Predictions</h2>
-
-        <div id="vipPredictions">
-            Checking subscription...
-        </div>
-
+        <div id="vipPredictions">Checking subscription...</div>
     </div>
-
 </div>
 
-<!-- ACCOUNT -->
-
 <div id="accountPage" class="page">
-
     <div class="card">
-
         <h2>My Account</h2>
-
         <form id="accountForm">
-
             <label>Full Name</label>
             <input id="accountName" type="text" required>
 
@@ -877,85 +655,41 @@ footer {
             <label>Email Address</label>
             <input id="accountEmail" type="email" readonly>
 
-            <button class="primary" type="submit">
-                UPDATE ACCOUNT
-            </button>
-
+            <button class="primary" type="submit">UPDATE ACCOUNT</button>
         </form>
-
         <p id="accountMessage" class="message"></p>
-
     </div>
 
     <div class="card">
-
         <h2>My Payment History</h2>
-
         <div id="paymentHistory">Loading...</div>
-
     </div>
-
 </div>
 
-<!-- CUSTOMER SUPPORT -->
-
 <div id="supportPage" class="page">
-
     <div class="card">
-
         <h2>💬 Customer Support</h2>
-
-        <p class="muted">
-            Welcome to SureBet Arena Customer Service.
-            Send us your questions, complaints or requests.
-        </p>
+        <p class="muted">Welcome to SureBet Arena Customer Service. Send us your questions, complaints or requests.</p>
 
         <div class="support-info">
-
             <p class="green">🟢 Support Chat</p>
-
-            <p class="muted">
-                Our administrator will respond to your message here.
-                You can return anytime to continue your conversation.
-            </p>
-
+            <p class="muted">Our administrator will respond to your message here. You can return anytime to continue your conversation.</p>
         </div>
 
         <div id="supportMessages" class="support-box">
-
-            <p class="muted">
-                Connecting to customer support...
-            </p>
-
+            <p class="muted">Connecting to customer support...</p>
         </div>
 
         <form id="supportForm">
-
             <label>Type Your Message</label>
-
             <div class="support-input-row">
-
-                <input
-                    id="supportInput"
-                    type="text"
-                    maxlength="1000"
-                    placeholder="Write your message..."
-                    required
-                >
-
-                <button class="support-send" type="submit"
-                id="supportSendBtn">
-                    SEND
-                </button>
-
+                <input id="supportInput" type="text" maxlength="1000" placeholder="Write your message..." required>
+                <button class="support-send" type="submit" id="supportSendBtn">SEND</button>
             </div>
-
         </form>
 
         <p id="supportStatus" class="message"></p>
-
     </div>
-
 </div>
 
 </section>
@@ -969,9 +703,7 @@ footer {
 
 <script type="module">
 
-import {
-    initializeApp
-} from "https://www.gstatic.com/firebasejs/12.6.0/firebase-app.js";
+import {initializeApp} from "https://www.gstatic.com/firebasejs/12.6.0/firebase-app.js";
 
 import {
     getAuth,
@@ -998,7 +730,6 @@ import {
     limit
 } from "https://www.gstatic.com/firebasejs/12.6.0/firebase-firestore.js";
 
-
 /* FIREBASE CONFIGURATION */
 
 const firebaseConfig = {
@@ -1018,317 +749,221 @@ const db = getFirestore(app);
 
 let currentUser = null;
 let currentUserData = null;
-
 let supportUnsubscribe = null;
 
 const planPrices = {
-    Daily: 1000,
-    Weekly: 3000,
-    Monthly: 8000,
-    VIP: 9000
+    Daily:1000,
+    Weekly:3000,
+    Monthly:8000,
+    VIP:9000
 };
 
 const authSection = document.getElementById("authSection");
 const dashboardSection = document.getElementById("dashboardSection");
 const logoutBtn = document.getElementById("logoutBtn");
 
+/* REFRESH APP */
+
+document.getElementById("refreshAppBtn").addEventListener("click", function() {
+    this.disabled = true;
+    this.textContent = "Refreshing...";
+    window.location.reload();
+});
 
 /* REFERRAL HELPERS */
 
 function generateReferralCode(uid) {
-    return "SB" + uid.substring(0, 10).toUpperCase();
+    return "SB" + uid.substring(0,10).toUpperCase();
 }
 
 function getReferralLink(code) {
-
-    return window.location.origin +
-        window.location.pathname +
+    return window.location.origin + window.location.pathname +
         "?ref=" + encodeURIComponent(code);
-
 }
-
 
 /* PROCESS REFERRAL */
 
 async function processReferral(newUser, referralCode) {
-
     if (!referralCode) return;
 
     const usersQuery = query(
-        collection(db, "users"),
-        where("referralCode", "==", referralCode)
+        collection(db,"users"),
+        where("referralCode","==",referralCode)
     );
 
     const result = await getDocs(usersQuery);
-
     if (result.empty) return;
 
     const referrer = result.docs[0];
-
     if (referrer.id === newUser.uid) return;
 
-    const referrerRef = doc(db, "users", referrer.id);
-    const referralRef = doc(db, "referrals", newUser.uid);
+    const referrerRef = doc(db,"users",referrer.id);
+    const referralRef = doc(db,"referrals",newUser.uid);
 
-    await runTransaction(db, async transaction => {
-
+    await runTransaction(db,async transaction => {
         const referralSnapshot = await transaction.get(referralRef);
-
         if (referralSnapshot.exists()) return;
 
         const referrerSnapshot = await transaction.get(referrerRef);
-
         if (!referrerSnapshot.exists()) return;
 
-        const oldCount = Number(
-            referrerSnapshot.data().referralsCount || 0
-        );
-
+        const oldCount = Number(referrerSnapshot.data().referralsCount || 0);
         const newCount = oldCount + 1;
-
-        const oldMilestones = Number(
-            referrerSnapshot.data().referralMilestones || 0
-        );
-
+        const oldMilestones = Number(referrerSnapshot.data().referralMilestones || 0);
         const newMilestones = Math.floor(newCount / 5);
 
         let rewardRef = null;
 
         if (newMilestones > oldMilestones) {
-
-            rewardRef = doc(
-                db,
-                "referralRewards",
-                referrer.id + "_" + newMilestones
-            );
-
+            rewardRef = doc(db,"referralRewards",referrer.id + "_" + newMilestones);
             const rewardSnapshot = await transaction.get(rewardRef);
-
-            if (rewardSnapshot.exists()) {
-                rewardRef = null;
-            }
-
+            if (rewardSnapshot.exists()) rewardRef = null;
         }
 
-        transaction.set(referralRef, {
-
-            referralId: newUser.uid,
-            referrerUid: referrer.id,
-            referredUid: newUser.uid,
-            status: "successful",
-            createdAt: serverTimestamp()
-
+        transaction.set(referralRef,{
+            referralId:newUser.uid,
+            referrerUid:referrer.id,
+            referredUid:newUser.uid,
+            status:"successful",
+            createdAt:serverTimestamp()
         });
 
-        transaction.update(referrerRef, {
-
-            referralsCount: newCount,
-            referralMilestones: newMilestones
-
+        transaction.update(referrerRef,{
+            referralsCount:newCount,
+            referralMilestones:newMilestones
         });
 
         if (rewardRef) {
-
-            transaction.set(rewardRef, {
-
-                uid: referrer.id,
-                milestone: newMilestones,
-                referralsRequired: newMilestones * 5,
-                vipDays: 2,
-                status: "pending",
-                createdAt: serverTimestamp()
-
+            transaction.set(rewardRef,{
+                uid:referrer.id,
+                milestone:newMilestones,
+                referralsRequired:newMilestones * 5,
+                vipDays:2,
+                status:"pending",
+                createdAt:serverTimestamp()
             });
-
         }
-
     });
-
 }
-
 
 /* REFERRAL DASHBOARD */
 
 async function loadReferralDetails() {
-
     if (!currentUser || !currentUserData) return;
 
-    const code = currentUserData.referralCode;
-
     document.getElementById("referralLink").value =
-        getReferralLink(code);
+        getReferralLink(currentUserData.referralCode);
 
     const count = Number(currentUserData.referralsCount || 0);
 
     document.getElementById("referralCount").textContent = count;
-
     document.getElementById("vipDaysEarned").textContent =
         (Math.floor(count / 5) * 2) + " Days";
 
-    const remaining = 5 - (count % 5);
-
     document.getElementById("nextReferralReward").textContent =
-        remaining + " More Referrals";
+        (5 - (count % 5)) + " More Referrals";
 
     await loadReferralRewards();
-
 }
 
-
 async function loadReferralRewards() {
-
     if (!currentUser) return;
 
-    const container =
-        document.getElementById("referralRewardHistory");
-
+    const container = document.getElementById("referralRewardHistory");
     container.textContent = "Loading rewards...";
 
     try {
-
         const rewardQuery = query(
-            collection(db, "referralRewards"),
-            where("uid", "==", currentUser.uid)
+            collection(db,"referralRewards"),
+            where("uid","==",currentUser.uid)
         );
 
         const snapshot = await getDocs(rewardQuery);
 
         if (snapshot.empty) {
-
             container.textContent = "No referral rewards yet.";
             return;
-
         }
 
         container.innerHTML = "";
 
         snapshot.forEach(item => {
-
             const reward = item.data();
-
             const card = document.createElement("div");
             card.className = "prediction";
 
             const title = document.createElement("h3");
-
-            title.textContent =
-                reward.referralsRequired + " Referrals Reward";
+            title.textContent = reward.referralsRequired + " Referrals Reward";
 
             const days = document.createElement("p");
-
-            days.textContent =
-                "Reward: " + reward.vipDays + " free VIP days";
+            days.textContent = "Reward: " + reward.vipDays + " free VIP days";
 
             const status = document.createElement("p");
+            status.textContent = "Status: " +
+                String(reward.status || "pending").toUpperCase();
 
-            status.textContent =
-                "Status: " + String(reward.status || "pending").toUpperCase();
-
-            card.append(title, days, status);
-
+            card.append(title,days,status);
             container.appendChild(card);
-
         });
 
-    } catch (error) {
-
-        container.textContent =
-            "Could not load rewards: " + error.message;
-
+    } catch(error) {
+        container.textContent = "Could not load rewards: " + error.message;
     }
-
 }
-
 
 /* COPY REFERRAL */
 
-document.getElementById("copyReferralBtn").addEventListener(
-    "click",
-    async () => {
+document.getElementById("copyReferralBtn").addEventListener("click",async () => {
+    const link = document.getElementById("referralLink").value;
 
-        const link =
-            document.getElementById("referralLink").value;
-
-        try {
-
-            await navigator.clipboard.writeText(link);
-
-            document.getElementById("referralMessage").textContent =
-                "Referral link copied successfully!";
-
-        } catch {
-
-            document.getElementById("referralLink").select();
-
-            document.getElementById("referralMessage").textContent =
-                "Select and copy your referral link.";
-
-        }
-
+    try {
+        await navigator.clipboard.writeText(link);
+        document.getElementById("referralMessage").textContent =
+            "Referral link copied successfully!";
+    } catch {
+        document.getElementById("referralLink").select();
+        document.getElementById("referralMessage").textContent =
+            "Select and copy your referral link.";
     }
-);
-
+});
 
 /* SHARE REFERRAL */
 
-document.getElementById("shareReferralBtn").addEventListener(
-    "click",
-    async () => {
+document.getElementById("shareReferralBtn").addEventListener("click",async () => {
+    const link = document.getElementById("referralLink").value;
 
-        const link =
-            document.getElementById("referralLink").value;
-
-        if (navigator.share) {
-
-            try {
-
-                await navigator.share({
-
-                    title: "Join SureBet Arena",
-                    text: "Join SureBet Arena using my referral link!",
-                    url: link
-
-                });
-
-            } catch (error) {
-
-                if (error.name !== "AbortError") {
-                    alert("Unable to share. Please copy your referral link.");
-                }
-
+    if (navigator.share) {
+        try {
+            await navigator.share({
+                title:"Join SureBet Arena",
+                text:"Join SureBet Arena using my referral link!",
+                url:link
+            });
+        } catch(error) {
+            if (error.name !== "AbortError") {
+                alert("Unable to share. Please copy your referral link.");
             }
-
-        } else {
-
-            try {
-
-                await navigator.clipboard.writeText(link);
-
-                alert("Referral link copied. Share it with your friends.");
-
-            } catch {
-
-                alert("Please copy your referral link manually.");
-
-            }
-
         }
-
+    } else {
+        try {
+            await navigator.clipboard.writeText(link);
+            alert("Referral link copied. Share it with your friends.");
+        } catch {
+            alert("Please copy your referral link manually.");
+        }
     }
-);
-
+});
 
 /* PAGE NAVIGATION */
 
 function showPage(pageId) {
+    document.querySelectorAll(".tabs button").forEach(button =>
+        button.classList.remove("active")
+    );
 
-    document.querySelectorAll(".tabs button").forEach(button => {
-        button.classList.remove("active");
-    });
-
-    document.querySelectorAll(".page").forEach(page => {
-        page.classList.remove("active");
-    });
+    document.querySelectorAll(".page").forEach(page =>
+        page.classList.remove("active")
+    );
 
     document.getElementById(pageId).classList.add("active");
 
@@ -1343,322 +978,191 @@ function showPage(pageId) {
         loadFreeFixtures();
     }
 
-    if (pageId === "vipPage") {
-        loadPredictions("vip");
-    }
-
-    if (pageId === "accountPage") {
-        loadPaymentHistory();
-    }
-
-    if (pageId === "supportPage") {
-        loadSupportMessages();
-    }
-
+    if (pageId === "vipPage") loadPredictions("vip");
+    if (pageId === "accountPage") loadPaymentHistory();
+    if (pageId === "supportPage") loadSupportMessages();
 }
 
-
 document.querySelectorAll(".tabs button").forEach(button => {
-
-    button.addEventListener("click", () => {
-        showPage(button.dataset.page);
-    });
-
+    button.addEventListener("click",() => showPage(button.dataset.page));
 });
-
 
 /* SUBSCRIPTION PLANS */
 
 document.querySelectorAll(".choosePlan").forEach(button => {
-
-    button.addEventListener("click", () => {
-
-        document.getElementById("paymentPlan").value =
-            button.dataset.plan;
-
+    button.addEventListener("click",() => {
+        document.getElementById("paymentPlan").value = button.dataset.plan;
         updatePaymentAmount();
-
         showPage("paymentPage");
-
     });
-
 });
 
-
 function updatePaymentAmount() {
-
-    const plan =
-        document.getElementById("paymentPlan").value;
-
+    const plan = document.getElementById("paymentPlan").value;
     document.getElementById("paymentAmount").value =
         "₦" + planPrices[plan].toLocaleString("en-NG");
-
 }
 
-
-document.getElementById("paymentPlan").addEventListener(
-    "change",
-    updatePaymentAmount
-);
-
+document.getElementById("paymentPlan").addEventListener("change",updatePaymentAmount);
 
 /* COPY ACCOUNT NUMBER */
 
-document.getElementById("copyAccountBtn").addEventListener(
-    "click",
-    async () => {
-
-        try {
-
-            await navigator.clipboard.writeText("6587578800");
-
-            alert("Account number copied successfully.");
-
-        } catch {
-
-            alert("Copy this account number: 6587578800");
-
-        }
-
+document.getElementById("copyAccountBtn").addEventListener("click",async () => {
+    try {
+        await navigator.clipboard.writeText("6587578800");
+        alert("Account number copied successfully.");
+    } catch {
+        alert("Copy this account number: 6587578800");
     }
-);
-
+});
 
 /* FIXTURE BUTTONS */
 
-document.getElementById("homeFixturesBtn").addEventListener(
-    "click",
-    () => showPage("standardPage")
-);
+document.getElementById("homeFixturesBtn").addEventListener("click",() => {
+    showPage("standardPage");
+});
 
-document.getElementById("refreshFixturesBtn").addEventListener(
-    "click",
-    loadFreeFixtures
-);
-
+document.getElementById("refreshFixturesBtn").addEventListener("click",loadFreeFixtures);
 
 /* REGISTRATION */
 
-document.getElementById("registerForm").addEventListener(
-    "submit",
-    async event => {
+document.getElementById("registerForm").addEventListener("submit",async event => {
+    event.preventDefault();
 
-        event.preventDefault();
+    const button = document.getElementById("registerBtn");
+    const name = document.getElementById("registerName").value.trim();
+    const phone = document.getElementById("registerPhone").value.trim();
+    const email = document.getElementById("registerEmail").value.trim();
+    const password = document.getElementById("registerPassword").value;
 
-        const button = document.getElementById("registerBtn");
+    button.disabled = true;
+    button.textContent = "CREATING ACCOUNT...";
 
-        const name =
-            document.getElementById("registerName").value.trim();
+    try {
+        const invitedBy = new URLSearchParams(window.location.search).get("ref");
 
-        const phone =
-            document.getElementById("registerPhone").value.trim();
+        const result = await createUserWithEmailAndPassword(auth,email,password);
+        const referralCode = generateReferralCode(result.user.uid);
 
-        const email =
-            document.getElementById("registerEmail").value.trim();
+        await setDoc(doc(db,"users",result.user.uid),{
+            uid:result.user.uid,
+            fullName:name,
+            phone:phone,
+            email:email,
+            referralCode:referralCode,
+            referralsCount:0,
+            referralMilestones:0,
+            subscriptionStatus:"inactive",
+            plan:"",
+            expiresAt:null,
+            createdAt:serverTimestamp()
+        });
 
-        const password =
-            document.getElementById("registerPassword").value;
-
-        button.disabled = true;
-        button.textContent = "CREATING ACCOUNT...";
-
-        try {
-
-            const invitedBy = new URLSearchParams(
-                window.location.search
-            ).get("ref");
-
-            const result = await createUserWithEmailAndPassword(
-                auth,
-                email,
-                password
-            );
-
-            const referralCode =
-                generateReferralCode(result.user.uid);
-
-            await setDoc(
-                doc(db, "users", result.user.uid),
-                {
-
-                    uid: result.user.uid,
-                    fullName: name,
-                    phone: phone,
-                    email: email,
-                    referralCode: referralCode,
-                    referralsCount: 0,
-                    referralMilestones: 0,
-                    subscriptionStatus: "inactive",
-                    plan: "",
-                    expiresAt: null,
-                    createdAt: serverTimestamp()
-
-                }
-            );
-
-            if (invitedBy) {
-
-                try {
-
-                    await processReferral(result.user, invitedBy);
-
-                } catch (referralError) {
-
-                    console.error(
-                        "Referral processing error:",
-                        referralError
-                    );
-
-                }
-
+        if (invitedBy) {
+            try {
+                await processReferral(result.user,invitedBy);
+            } catch(referralError) {
+                console.error("Referral processing error:",referralError);
             }
-
-            alert("Account created successfully.");
-
-        } catch (error) {
-
-            alert("Registration failed: " + error.message);
-
-        } finally {
-
-            button.disabled = false;
-            button.textContent = "CREATE ACCOUNT";
-
         }
 
-    }
-);
+        alert("Account created successfully.");
 
+    } catch(error) {
+        alert("Registration failed: " + error.message);
+    } finally {
+        button.disabled = false;
+        button.textContent = "CREATE ACCOUNT";
+    }
+});
 
 /* LOGIN */
 
-document.getElementById("loginForm").addEventListener(
-    "submit",
-    async event => {
+document.getElementById("loginForm").addEventListener("submit",async event => {
+    event.preventDefault();
 
-        event.preventDefault();
+    const button = document.getElementById("loginBtn");
+    button.disabled = true;
+    button.textContent = "LOGGING IN...";
 
-        const button = document.getElementById("loginBtn");
-
-        button.disabled = true;
-        button.textContent = "LOGGING IN...";
-
-        try {
-
-            await signInWithEmailAndPassword(
-                auth,
-                document.getElementById("loginEmail").value.trim(),
-                document.getElementById("loginPassword").value
-            );
-
-        } catch (error) {
-
-            alert("Login failed: " + error.message);
-
-        } finally {
-
-            button.disabled = false;
-            button.textContent = "LOGIN";
-
-        }
-
+    try {
+        await signInWithEmailAndPassword(
+            auth,
+            document.getElementById("loginEmail").value.trim(),
+            document.getElementById("loginPassword").value
+        );
+    } catch(error) {
+        alert("Login failed: " + error.message);
+    } finally {
+        button.disabled = false;
+        button.textContent = "LOGIN";
     }
-);
-
+});
 
 /* LOGOUT */
 
-logoutBtn.addEventListener("click", async () => {
-
+logoutBtn.addEventListener("click",async () => {
     if (supportUnsubscribe) {
         supportUnsubscribe();
         supportUnsubscribe = null;
     }
-
     await signOut(auth);
-
 });
-
 
 /* AUTH STATE */
 
-onAuthStateChanged(auth, async user => {
-
+onAuthStateChanged(auth,async user => {
     currentUser = user;
 
     if (user) {
-
         authSection.classList.add("hidden");
         dashboardSection.classList.remove("hidden");
         logoutBtn.classList.remove("hidden");
 
         await loadProfile();
-
         await loadPaymentHistory();
 
     } else {
-
         if (supportUnsubscribe) {
             supportUnsubscribe();
             supportUnsubscribe = null;
         }
 
         currentUserData = null;
-
         authSection.classList.remove("hidden");
         dashboardSection.classList.add("hidden");
         logoutBtn.classList.add("hidden");
-
     }
-
 });
-
 
 /* LOAD USER PROFILE */
 
 async function loadProfile() {
-
     if (!currentUser) return;
 
     try {
-
-        const userRef = doc(db, "users", currentUser.uid);
-
+        const userRef = doc(db,"users",currentUser.uid);
         const snapshot = await getDoc(userRef);
 
         if (!snapshot.exists()) {
-
-            alert(
-                "Your user profile was not found. Please contact support."
-            );
-
+            alert("Your user profile was not found. Please contact support.");
             return;
-
         }
 
         currentUserData = snapshot.data();
 
         if (!currentUserData.referralCode) {
+            const newCode = generateReferralCode(currentUser.uid);
 
-            const newCode =
-                generateReferralCode(currentUser.uid);
-
-            await setDoc(
-                userRef,
-                {
-
-                    referralCode: newCode,
-                    referralsCount: 0,
-                    referralMilestones: 0
-
-                },
-                {merge: true}
-            );
+            await setDoc(userRef,{
+                referralCode:newCode,
+                referralsCount:0,
+                referralMilestones:0
+            },{merge:true});
 
             currentUserData.referralCode = newCode;
             currentUserData.referralsCount = 0;
             currentUserData.referralMilestones = 0;
-
         }
 
         document.getElementById("welcomeName").textContent =
@@ -1674,82 +1178,51 @@ async function loadProfile() {
             currentUser.email || "";
 
         updateSubscriptionDisplay();
-
         await loadReferralDetails();
 
-    } catch (error) {
-
+    } catch(error) {
         alert("Profile error: " + error.message);
-
     }
-
 }
-
 
 /* SUBSCRIPTION STATUS */
 
 function getExpiryDate() {
-
     if (!currentUserData?.expiresAt) return null;
 
     const value = currentUserData.expiresAt;
-
-    const date = value.toDate
-        ? value.toDate()
-        : new Date(value);
+    const date = value.toDate ? value.toDate() : new Date(value);
 
     return Number.isNaN(date.getTime()) ? null : date;
-
 }
 
-
 function isSubscriptionActive() {
-
     if (!currentUserData) return false;
 
     const expiry = getExpiryDate();
 
     return (
-
-        String(
-            currentUserData.subscriptionStatus || ""
-        ).toLowerCase() === "active" &&
-
+        String(currentUserData.subscriptionStatus || "").toLowerCase() === "active" &&
         expiry !== null &&
-
         expiry.getTime() > Date.now()
-
     );
-
 }
-
 
 function isVipActive() {
-
     return (
-
         isSubscriptionActive() &&
-
         String(currentUserData.plan || "").toLowerCase() === "vip"
-
     );
-
 }
 
-
 function updateSubscriptionDisplay() {
-
     if (!currentUserData) return;
 
     const expiry = getExpiryDate();
-
     const active = isSubscriptionActive();
 
-    const status =
-        document.getElementById("subscriptionStatus");
-
+    const status = document.getElementById("subscriptionStatus");
     status.textContent = active ? "ACTIVE" : "INACTIVE";
-
     status.className = active ? "green" : "red";
 
     document.getElementById("currentPlan").textContent =
@@ -1757,467 +1230,305 @@ function updateSubscriptionDisplay() {
 
     document.getElementById("expiryDate").textContent =
         expiry ? expiry.toLocaleString() : "Not active";
-
 }
-
 
 /* UPDATE ACCOUNT */
 
-document.getElementById("accountForm").addEventListener(
-    "submit",
-    async event => {
+document.getElementById("accountForm").addEventListener("submit",async event => {
+    event.preventDefault();
+    if (!currentUser) return;
 
-        event.preventDefault();
+    const name = document.getElementById("accountName").value.trim();
+    const phone = document.getElementById("accountPhone").value.trim();
 
-        if (!currentUser) return;
+    try {
+        await setDoc(doc(db,"users",currentUser.uid),{
+            fullName:name,
+            phone:phone
+        },{merge:true});
 
-        const name =
-            document.getElementById("accountName").value.trim();
+        currentUserData.fullName = name;
+        currentUserData.phone = phone;
 
-        const phone =
-            document.getElementById("accountPhone").value.trim();
+        document.getElementById("welcomeName").textContent = name;
+        document.getElementById("accountMessage").textContent =
+            "Account updated successfully.";
 
-        try {
-
-            await setDoc(
-                doc(db, "users", currentUser.uid),
-                {
-                    fullName: name,
-                    phone: phone
-                },
-                {merge: true}
-            );
-
-            currentUserData.fullName = name;
-            currentUserData.phone = phone;
-
-            document.getElementById("welcomeName").textContent = name;
-
-            document.getElementById("accountMessage").textContent =
-                "Account updated successfully.";
-
-        } catch (error) {
-
-            document.getElementById("accountMessage").textContent =
-                "Update failed: " + error.message;
-
-        }
-
+    } catch(error) {
+        document.getElementById("accountMessage").textContent =
+            "Update failed: " + error.message;
     }
-);
-
+});
 
 /* PAYMENT SUBMISSION */
 
-document.getElementById("paymentForm").addEventListener(
-    "submit",
-    async event => {
+document.getElementById("paymentForm").addEventListener("submit",async event => {
+    event.preventDefault();
 
-        event.preventDefault();
-
-        if (!currentUser || !currentUserData) {
-
-            alert("Please login first.");
-            return;
-
-        }
-
-        const plan =
-            document.getElementById("paymentPlan").value;
-
-        const reference =
-            document.getElementById("transactionReference").value.trim();
-
-        const date =
-            document.getElementById("paymentDate").value;
-
-        const description =
-            document.getElementById("paymentDescription").value.trim();
-
-        const button =
-            document.getElementById("submitPaymentBtn");
-
-        const message =
-            document.getElementById("paymentMessage");
-
-        if (!reference || !date || !planPrices[plan]) {
-
-            alert("Enter valid payment details.");
-            return;
-
-        }
-
-        button.disabled = true;
-        button.textContent = "SUBMITTING...";
-
-        try {
-
-            const paymentRef = doc(collection(db, "payments"));
-
-            await setDoc(paymentRef, {
-
-                paymentId: paymentRef.id,
-                uid: currentUser.uid,
-                fullName: currentUserData.fullName || "",
-                email: currentUser.email || "",
-                plan: plan,
-                amount: planPrices[plan],
-                transactionReference: reference,
-                paymentDate: date,
-                description: description,
-                status: "pending",
-                createdAt: serverTimestamp()
-
-            });
-
-            message.textContent =
-                "Payment submitted successfully. Awaiting admin verification.";
-
-            message.className = "message green";
-
-            document.getElementById("paymentForm").reset();
-
-            updatePaymentAmount();
-
-            await loadPaymentHistory();
-
-        } catch (error) {
-
-            message.textContent =
-                "Payment submission failed: " + error.message;
-
-            message.className = "message red";
-
-        } finally {
-
-            button.disabled = false;
-            button.textContent = "SUBMIT PAYMENT";
-
-        }
-
+    if (!currentUser || !currentUserData) {
+        alert("Please login first.");
+        return;
     }
-);
 
+    const plan = document.getElementById("paymentPlan").value;
+    const reference = document.getElementById("transactionReference").value.trim();
+    const date = document.getElementById("paymentDate").value;
+    const description = document.getElementById("paymentDescription").value.trim();
+
+    const button = document.getElementById("submitPaymentBtn");
+    const message = document.getElementById("paymentMessage");
+
+    if (!reference || !date || !planPrices[plan]) {
+        alert("Enter valid payment details.");
+        return;
+    }
+
+    button.disabled = true;
+    button.textContent = "SUBMITTING...";
+
+    try {
+        const paymentRef = doc(collection(db,"payments"));
+
+        await setDoc(paymentRef,{
+            paymentId:paymentRef.id,
+            uid:currentUser.uid,
+            fullName:currentUserData.fullName || "",
+            email:currentUser.email || "",
+            plan:plan,
+            amount:planPrices[plan],
+            transactionReference:reference,
+            paymentDate:date,
+            description:description,
+            status:"pending",
+            createdAt:serverTimestamp()
+        });
+
+        message.textContent =
+            "Payment submitted successfully. Awaiting admin verification.";
+
+        message.className = "message green";
+        document.getElementById("paymentForm").reset();
+        updatePaymentAmount();
+        await loadPaymentHistory();
+
+    } catch(error) {
+        message.textContent = "Payment submission failed: " + error.message;
+        message.className = "message red";
+    } finally {
+        button.disabled = false;
+        button.textContent = "SUBMIT PAYMENT";
+    }
+});
 
 /* PAYMENT HISTORY */
 
 async function loadPaymentHistory() {
-
     if (!currentUser) return;
 
-    const container =
-        document.getElementById("paymentHistory");
-
+    const container = document.getElementById("paymentHistory");
     container.textContent = "Loading payment history...";
 
     try {
-
         const paymentQuery = query(
-            collection(db, "payments"),
-            where("uid", "==", currentUser.uid)
+            collection(db,"payments"),
+            where("uid","==",currentUser.uid)
         );
 
         const snapshot = await getDocs(paymentQuery);
 
         if (snapshot.empty) {
-
             container.textContent = "No payment records found.";
             return;
-
         }
 
         const payments = [];
-
         snapshot.forEach(item => payments.push(item.data()));
 
-        payments.sort((a, b) =>
-
+        payments.sort((a,b) =>
             (b.createdAt?.toMillis?.() || 0) -
             (a.createdAt?.toMillis?.() || 0)
-
         );
 
         container.innerHTML = "";
 
         payments.forEach(payment => {
-
             const item = document.createElement("div");
-
             item.className = "prediction";
 
             const title = document.createElement("h3");
-
-            title.textContent =
-                (payment.plan || "Subscription") + " Plan";
+            title.textContent = (payment.plan || "Subscription") + " Plan";
 
             const amount = document.createElement("p");
-
-            amount.textContent =
-                "Amount: ₦" +
+            amount.textContent = "Amount: ₦" +
                 Number(payment.amount || 0).toLocaleString("en-NG");
 
             const status = document.createElement("p");
-
-            status.textContent =
-                "Status: " +
+            status.textContent = "Status: " +
                 String(payment.status || "pending").toUpperCase();
 
             const reference = document.createElement("p");
-
-            reference.textContent =
-                "Reference: " +
+            reference.textContent = "Reference: " +
                 (payment.transactionReference || "");
 
-            item.append(title, amount, status, reference);
-
+            item.append(title,amount,status,reference);
             container.appendChild(item);
-
         });
 
-    } catch (error) {
-
-        container.textContent =
-            "Payment history error: " + error.message;
-
+    } catch(error) {
+        container.textContent = "Payment history error: " + error.message;
     }
-
 }
-
 
 /* LOAD PREDICTIONS */
 
 async function loadPredictions(type) {
-
     const container = document.getElementById(
-        type === "standard"
-            ? "standardPredictions"
-            : "vipPredictions"
+        type === "standard" ? "standardPredictions" : "vipPredictions"
     );
 
     container.innerHTML = "";
 
     if (!currentUser || !currentUserData) {
-
         container.textContent = "Please login first.";
         return;
-
     }
 
     if (!isSubscriptionActive()) {
-
         container.innerHTML =
             '<div class="notice">🔒 Subscription required. Please choose a plan and wait for payment approval to access predictions.</div>';
-
         return;
-
     }
 
     if (type === "vip" && !isVipActive()) {
-
         container.innerHTML =
             '<div class="notice">👑 VIP predictions require an active VIP subscription. Please subscribe to the VIP plan.</div>';
-
         return;
-
     }
 
     container.textContent = "Loading predictions...";
 
     try {
-
         const predictionQuery = query(
-            collection(db, "predictions"),
-            where("published", "==", true),
-            where("type", "==", type)
+            collection(db,"predictions"),
+            where("published","==",true),
+            where("type","==",type)
         );
 
         const snapshot = await getDocs(predictionQuery);
 
         if (snapshot.empty) {
-
-            container.textContent =
-                "No published predictions available yet.";
-
+            container.textContent = "No published predictions available yet.";
             return;
-
         }
 
         container.innerHTML = "";
 
         snapshot.forEach(item => {
-
             const data = item.data();
-
             const card = document.createElement("div");
-
             card.className = "prediction";
 
             const title = document.createElement("h3");
-
-            title.textContent =
-                data.title || data.match || "Football Prediction";
+            title.textContent = data.title || data.match || "Football Prediction";
 
             const badge = document.createElement("span");
-
             badge.className = "badge";
-
             badge.textContent = type.toUpperCase();
 
             const match = document.createElement("p");
-
-            match.textContent =
-                "Match: " + (data.match || "Not specified");
+            match.textContent = "Match: " + (data.match || "Not specified");
 
             const league = document.createElement("p");
-
-            league.textContent =
-                "League: " + (data.league || "Not specified");
+            league.textContent = "League: " + (data.league || "Not specified");
 
             const pick = document.createElement("p");
-
-            pick.textContent =
-                "Prediction: " +
+            pick.textContent = "Prediction: " +
                 (data.prediction || data.selection || "Not specified");
 
             const odds = document.createElement("p");
-
-            odds.textContent =
-                "Odds: " + (data.odds ?? "Not supplied");
+            odds.textContent = "Odds: " + (data.odds ?? "Not supplied");
 
             const date = document.createElement("p");
-
             date.className = "muted";
-
-            date.textContent =
-                "Match date: " +
+            date.textContent = "Match date: " +
                 formatMatchDate(data.matchDate || data.date || "");
 
             const note = document.createElement("p");
-
             note.className = "muted";
-
             note.textContent = data.note || "";
 
-            card.append(
-                title,
-                badge,
-                match,
-                league,
-                pick,
-                odds,
-                date,
-                note
-            );
-
+            card.append(title,badge,match,league,pick,odds,date,note);
             container.appendChild(card);
-
         });
 
-    } catch (error) {
-
-        container.textContent =
-            "Prediction loading failed: " + error.message;
-
+    } catch(error) {
+        container.textContent = "Prediction loading failed: " + error.message;
     }
-
 }
 
-
 function formatMatchDate(value) {
-
     if (!value) return "Not supplied";
-
     if (value.toDate) return value.toDate().toLocaleString();
 
     const date = new Date(value);
-
-    return Number.isNaN(date.getTime())
-        ? String(value)
-        : date.toLocaleString();
-
+    return Number.isNaN(date.getTime()) ? String(value) : date.toLocaleString();
 }
-
 
 /* FREE OPENFOOTBALL FIXTURES */
 
 const fixtureSources = [
-
     {name:"English Premier League",file:"en.1.json"},
     {name:"English Championship",file:"en.2.json"},
     {name:"German Bundesliga",file:"de.1.json"},
     {name:"Spanish La Liga",file:"es.1.json"},
     {name:"Italian Serie A",file:"it.1.json"},
     {name:"French Ligue 1",file:"fr.1.json"}
-
 ];
 
 const fixtureSeason = "2026-27";
-
 let fixtureLoadInProgress = false;
 
-
 async function loadFreeFixtures() {
-
-    const container =
-        document.getElementById("freeFixtures");
-
-    const status =
-        document.getElementById("fixtureStatus");
+    const container = document.getElementById("freeFixtures");
+    const status = document.getElementById("fixtureStatus");
 
     if (fixtureLoadInProgress) return;
 
     fixtureLoadInProgress = true;
-
     container.innerHTML = "";
-
     status.textContent = "Loading free football fixtures...";
 
     const today = new Date();
-
-    today.setHours(0, 0, 0, 0);
+    today.setHours(0,0,0,0);
 
     let allFixtures = [];
-
     let successfulSources = 0;
 
     try {
-
         const results = await Promise.allSettled(
-
             fixtureSources.map(async source => {
-
                 const url =
                     `https://raw.githubusercontent.com/openfootball/football.json/master/${fixtureSeason}/${source.file}`;
 
-                const response = await fetch(url, {
-                    cache: "no-store"
-                });
+                const response = await fetch(url,{cache:"no-store"});
 
-                if (!response.ok) {
-                    throw new Error("Dataset unavailable");
-                }
+                if (!response.ok) throw new Error("Dataset unavailable");
 
                 const data = await response.json();
 
                 return {
-
-                    league: source.name,
-                    matches: data.matches || []
-
+                    league:source.name,
+                    matches:data.matches || []
                 };
-
             })
-
         );
 
         results.forEach(result => {
-
             if (result.status !== "fulfilled") return;
 
             successfulSources++;
 
             result.value.matches.forEach(match => {
-
                 if (!match.date || !match.team1 || !match.team2) return;
 
                 const matchDate = new Date(match.date + "T12:00:00");
@@ -2230,128 +1541,84 @@ async function loadFreeFixtures() {
                 if (match.score?.ft) return;
 
                 allFixtures.push({
-
-                    league: result.value.league,
-                    date: match.date,
-                    home: match.team1,
-                    away: match.team2,
-                    round: match.round || "Fixture"
-
+                    league:result.value.league,
+                    date:match.date,
+                    home:match.team1,
+                    away:match.team2,
+                    round:match.round || "Fixture"
                 });
-
             });
-
         });
 
-        allFixtures.sort((a, b) =>
-            a.date.localeCompare(b.date)
-        );
-
-        allFixtures = allFixtures.slice(0, 50);
+        allFixtures.sort((a,b) => a.date.localeCompare(b.date));
+        allFixtures = allFixtures.slice(0,50);
 
         if (!successfulSources) {
-
             status.textContent =
                 "Fixture source is temporarily unavailable. Please try again later.";
-
             return;
-
         }
 
         if (!allFixtures.length) {
-
             status.textContent =
                 "No upcoming fixtures were found in the available datasets.";
-
             return;
-
         }
 
         status.textContent =
             `Loaded ${allFixtures.length} upcoming fixtures from ${successfulSources} available league datasets.`;
 
         allFixtures.forEach(fixture => {
-
             const card = document.createElement("div");
-
             card.className = "fixture";
 
             const league = document.createElement("div");
-
             league.className = "fixture-league";
-
             league.textContent = fixture.league;
 
             const teams = document.createElement("div");
-
             teams.className = "fixture-teams";
-
-            teams.textContent =
-                fixture.home + " vs " + fixture.away;
+            teams.textContent = fixture.home + " vs " + fixture.away;
 
             const date = document.createElement("div");
-
             date.className = "fixture-date";
-
             date.textContent = new Date(
                 fixture.date + "T12:00:00"
-            ).toLocaleDateString(undefined, {
-
-                weekday: "short",
-                year: "numeric",
-                month: "short",
-                day: "numeric"
-
+            ).toLocaleDateString(undefined,{
+                weekday:"short",
+                year:"numeric",
+                month:"short",
+                day:"numeric"
             });
 
             const round = document.createElement("div");
-
             round.className = "fixture-date";
-
             round.textContent = fixture.round;
 
-            card.append(league, teams, date, round);
-
+            card.append(league,teams,date,round);
             container.appendChild(card);
-
         });
 
-    } catch (error) {
-
-        status.textContent =
-            "Could not load fixtures: " + error.message;
-
+    } catch(error) {
+        status.textContent = "Could not load fixtures: " + error.message;
     } finally {
-
         fixtureLoadInProgress = false;
-
     }
-
 }
 
-
-/* ==========================================
-   SUREBET ARENA CUSTOMER SUPPORT CHAT
-   ========================================== */
-
-
-/* LOAD USER CONVERSATION */
+/* CUSTOMER SUPPORT CHAT */
 
 function loadSupportMessages() {
-
     if (!currentUser) return;
 
-    const messagesBox =
-        document.getElementById("supportMessages");
+    const messagesBox = document.getElementById("supportMessages");
 
     messagesBox.innerHTML =
         '<p class="muted">Loading your conversation...</p>';
 
     if (supportUnsubscribe) {
-
         supportUnsubscribe();
         supportUnsubscribe = null;
-
     }
 
     const messagesRef = collection(
@@ -2363,258 +1630,156 @@ function loadSupportMessages() {
 
     const messagesQuery = query(
         messagesRef,
-        orderBy("createdAt", "asc"),
+        orderBy("createdAt","asc"),
         limit(200)
     );
 
     supportUnsubscribe = onSnapshot(
-
         messagesQuery,
 
         snapshot => {
-
             messagesBox.innerHTML = "";
 
             if (snapshot.empty) {
-
                 const welcome = document.createElement("p");
-
                 welcome.className = "muted";
-
                 welcome.textContent =
                     "👋 Welcome to SureBet Arena Customer Support! Send us a message whenever you need assistance.";
 
                 messagesBox.appendChild(welcome);
-
                 return;
-
             }
 
             snapshot.forEach(messageDoc => {
-
                 const message = messageDoc.data();
-
                 const isAdmin = message.sender === "admin";
 
                 const bubble = document.createElement("div");
-
                 bubble.className = isAdmin
                     ? "chat-bubble chat-admin"
                     : "chat-bubble chat-user";
 
                 const sender = document.createElement("span");
-
                 sender.className = "chat-sender";
-
                 sender.textContent = isAdmin
                     ? "🛡️ SureBet Support"
                     : "👤 You";
 
                 const text = document.createElement("div");
-
                 text.textContent = message.text || "";
 
                 const time = document.createElement("span");
-
                 time.className = "chat-time";
 
                 if (message.createdAt?.toDate) {
-
-                    time.textContent =
-                        message.createdAt.toDate().toLocaleString(
-                            "en-NG",
-                            {
-                                dateStyle: "short",
-                                timeStyle: "short"
-                            }
-                        );
-
+                    time.textContent = message.createdAt.toDate().toLocaleString(
+                        "en-NG",
+                        {
+                            dateStyle:"short",
+                            timeStyle:"short"
+                        }
+                    );
                 } else {
-
                     time.textContent = "Sending...";
-
                 }
 
-                bubble.append(sender, text, time);
-
+                bubble.append(sender,text,time);
                 messagesBox.appendChild(bubble);
-
             });
 
-            messagesBox.scrollTop =
-                messagesBox.scrollHeight;
-
+            messagesBox.scrollTop = messagesBox.scrollHeight;
         },
 
         error => {
-
             messagesBox.innerHTML = "";
 
             const errorText = document.createElement("p");
-
             errorText.className = "red";
-
             errorText.textContent =
                 "Unable to load support messages: " + error.message;
 
             messagesBox.appendChild(errorText);
-
         }
-
     );
-
 }
-
 
 /* SEND MESSAGE TO ADMIN */
 
-document.getElementById("supportForm").addEventListener(
-    "submit",
-    async event => {
+document.getElementById("supportForm").addEventListener("submit",async event => {
+    event.preventDefault();
 
-        event.preventDefault();
-
-        if (!currentUser || !currentUserData) {
-
-            alert("Please login before contacting support.");
-
-            return;
-
-        }
-
-        const input =
-            document.getElementById("supportInput");
-
-        const button =
-            document.getElementById("supportSendBtn");
-
-        const status =
-            document.getElementById("supportStatus");
-
-        const message = input.value.trim();
-
-        if (!message) return;
-
-        if (message.length > 1000) {
-
-            status.textContent =
-                "Message cannot exceed 1000 characters.";
-
-            return;
-
-        }
-
-        button.disabled = true;
-
-        button.textContent = "...";
-
-        status.textContent = "";
-
-        try {
-
-            const chatRef = doc(
-                db,
-                "supportChats",
-                currentUser.uid
-            );
-
-            /*
-            CREATE OR UPDATE USER SUPPORT CONVERSATION
-            */
-
-            await setDoc(
-                chatRef,
-                {
-
-                    uid: currentUser.uid,
-
-                    fullName:
-                        currentUserData.fullName || "User",
-
-                    email:
-                        currentUser.email || "",
-
-                    lastMessage: message,
-
-                    updatedAt: serverTimestamp(),
-
-                    status: "open"
-
-                },
-                {merge: true}
-            );
-
-            /*
-            SAVE USER MESSAGE
-            */
-
-            await addDoc(
-
-                collection(
-                    db,
-                    "supportChats",
-                    currentUser.uid,
-                    "messages"
-                ),
-
-                {
-
-                    text: message,
-
-                    sender: "user",
-
-                    uid: currentUser.uid,
-
-                    createdAt: serverTimestamp()
-
-                }
-
-            );
-
-            input.value = "";
-
-            status.textContent =
-                "✓ Message sent successfully. Our support team will reply here.";
-
-            status.className = "message green";
-
-        } catch (error) {
-
-            status.textContent =
-                "Message failed: " + error.message;
-
-            status.className = "message red";
-
-        } finally {
-
-            button.disabled = false;
-
-            button.textContent = "SEND";
-
-        }
-
+    if (!currentUser || !currentUserData) {
+        alert("Please login before contacting support.");
+        return;
     }
-);
 
+    const input = document.getElementById("supportInput");
+    const button = document.getElementById("supportSendBtn");
+    const status = document.getElementById("supportStatus");
+
+    const message = input.value.trim();
+
+    if (!message) return;
+
+    if (message.length > 1000) {
+        status.textContent = "Message cannot exceed 1000 characters.";
+        return;
+    }
+
+    button.disabled = true;
+    button.textContent = "...";
+    status.textContent = "";
+
+    try {
+        const chatRef = doc(db,"supportChats",currentUser.uid);
+
+        await setDoc(chatRef,{
+            uid:currentUser.uid,
+            fullName:currentUserData.fullName || "User",
+            email:currentUser.email || "",
+            lastMessage:message,
+            updatedAt:serverTimestamp(),
+            status:"open"
+        },{merge:true});
+
+        await addDoc(
+            collection(db,"supportChats",currentUser.uid,"messages"),
+            {
+                text:message,
+                sender:"user",
+                uid:currentUser.uid,
+                createdAt:serverTimestamp()
+            }
+        );
+
+        input.value = "";
+        status.textContent =
+            "✓ Message sent successfully. Our support team will reply here.";
+        status.className = "message green";
+
+    } catch(error) {
+        status.textContent = "Message failed: " + error.message;
+        status.className = "message red";
+    } finally {
+        button.disabled = false;
+        button.textContent = "SEND";
+    }
+});
 
 /* INITIAL PAYMENT AMOUNT */
 
 updatePaymentAmount();
 
-
 /* RECHECK SUBSCRIPTION WHEN USER RETURNS */
 
-document.addEventListener("visibilitychange", async () => {
-
+document.addEventListener("visibilitychange",async () => {
     if (
         document.visibilityState === "visible" &&
         currentUser
     ) {
-
         await loadProfile();
 
-        const activePage =
-            document.querySelector(".page.active");
+        const activePage = document.querySelector(".page.active");
 
         if (activePage?.id === "standardPage") {
             loadPredictions("standard");
@@ -2623,9 +1788,7 @@ document.addEventListener("visibilitychange", async () => {
         if (activePage?.id === "vipPage") {
             loadPredictions("vip");
         }
-
     }
-
 });
 
 </script>
