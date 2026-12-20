@@ -12,6 +12,7 @@ body{background:#071b16;color:#fff}
 header{background:#102820;padding:17px;display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;z-index:5;border-bottom:1px solid #24513e}
 header h2{color:#20d47b;font-size:19px}
 button{border:0;border-radius:7px;padding:11px 14px;font-weight:bold;cursor:pointer}
+button:disabled{opacity:.6;cursor:not-allowed}
 .logout{background:#b83232;color:white}
 .container{max-width:1200px;margin:auto;padding:18px}
 nav{display:flex;gap:8px;overflow-x:auto;margin-bottom:20px;padding-bottom:8px}
@@ -41,7 +42,136 @@ th{color:#20d47b}
 #notice{padding:12px;border-radius:7px;margin:10px 0;display:none;background:#315c48}
 .empty{color:#a8c5b6;padding:20px;text-align:center}
 .formgrid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-@media(max-width:600px){.formgrid{grid-template-columns:1fr}header h2{font-size:16px}}
+
+/* SUPPORT CHAT */
+
+.support-layout{
+ display:grid;
+ grid-template-columns:310px 1fr;
+ gap:15px;
+ min-height:520px;
+}
+
+.support-users,.support-conversation{
+ background:#102820;
+ border:1px solid #24513e;
+ border-radius:11px;
+ padding:15px;
+ min-width:0;
+}
+
+.support-users h3{margin-top:0}
+
+.support-search{
+ margin:5px 0 12px;
+}
+
+.support-user-list{
+ max-height:470px;
+ overflow-y:auto;
+}
+
+.support-user-item{
+ padding:13px;
+ border-bottom:1px solid #31513f;
+ cursor:pointer;
+ overflow-wrap:anywhere;
+}
+
+.support-user-item:hover,
+.support-user-item.active{
+ background:#1b3b2c;
+ border-left:3px solid #20d47b;
+}
+
+.support-user-item strong{
+ display:block;
+ color:#fff;
+ margin-bottom:5px;
+}
+
+.support-user-item small{
+ display:block;
+ color:#a8c5b6;
+ margin-top:4px;
+}
+
+.support-chat-header{
+ padding:12px;
+ border-bottom:1px solid #31513f;
+ margin-bottom:10px;
+ overflow-wrap:anywhere;
+}
+
+.support-messages{
+ height:370px;
+ overflow-y:auto;
+ padding:12px 5px;
+ display:flex;
+ flex-direction:column;
+ gap:12px;
+}
+
+.support-message{
+ max-width:82%;
+ padding:12px;
+ border-radius:10px;
+ overflow-wrap:anywhere;
+ white-space:pre-wrap;
+}
+
+.support-message.member{
+ background:#263b32;
+ align-self:flex-start;
+}
+
+.support-message.admin{
+ background:#087c48;
+ align-self:flex-end;
+}
+
+.support-message small{
+ display:block;
+ margin-top:7px;
+ font-size:10px;
+ opacity:.8;
+}
+
+.support-reply-form{
+ display:flex;
+ gap:8px;
+ border-top:1px solid #31513f;
+ padding-top:12px;
+}
+
+.support-reply-form input{
+ flex:1;
+ min-width:0;
+ margin:0;
+}
+
+.support-reply-form button{
+ background:#20d47b;
+ color:#071b16;
+ white-space:nowrap;
+}
+
+.support-status{
+ font-size:12px;
+ color:#a8c5b6;
+ margin-top:7px;
+}
+
+@media(max-width:700px){
+ .formgrid{grid-template-columns:1fr}
+ header h2{font-size:16px}
+ .support-layout{grid-template-columns:1fr}
+ .support-user-list{max-height:240px}
+ .support-messages{height:320px}
+ .support-message{max-width:92%}
+ .support-reply-form{flex-wrap:wrap}
+ .support-reply-form button{width:100%}
+}
 </style>
 </head>
 
@@ -81,6 +211,7 @@ th{color:#20d47b}
 <button data-tab="payments">Payments</button>
 <button data-tab="predictions">Predictions</button>
 <button data-tab="rewards">Referral Rewards</button>
+<button data-tab="support">Support Chat</button>
 </nav>
 
 <!-- OVERVIEW -->
@@ -272,6 +403,57 @@ Verify successful referrals before approving rewards.
 
 </div>
 
+<!-- SUPPORT CHAT -->
+
+<div class="section" id="support">
+
+<h3>Customer Support Chat</h3>
+
+<div class="support-layout">
+
+<div class="support-users">
+<h3>Member Conversations</h3>
+
+<input
+ id="supportSearch"
+ class="support-search"
+ placeholder="Search name, email or UID..."
+>
+
+<div id="supportChatList" class="support-user-list">
+<p class="empty">Loading conversations...</p>
+</div>
+</div>
+
+<div class="support-conversation">
+
+<div class="support-chat-header">
+<strong id="supportChatName">Select a conversation</strong>
+<div class="support-status" id="supportChatEmail">
+Choose a member to view messages.
+</div>
+</div>
+
+<div id="supportMessages" class="support-messages">
+<p class="empty">No conversation selected.</p>
+</div>
+
+<form id="adminSupportForm" class="support-reply-form">
+<input
+ type="text"
+ id="adminSupportInput"
+ placeholder="Select a conversation first..."
+ autocomplete="off"
+ disabled
+ required
+>
+<button type="submit" id="supportSendBtn" disabled>Send Reply</button>
+</form>
+
+</div>
+</div>
+</div>
+
 </div>
 </div>
 
@@ -306,8 +488,14 @@ let allPredictions=[];
 let allRewards=[];
 let currentAdmin=null;
 
-// ID OF PREDICTION CURRENTLY BEING EDITED
 let editingPredictionId=null;
+
+/* SUPPORT CHAT VARIABLES */
+
+let activeSupportUid=null;
+let allSupportChats=[];
+let supportChatsUnsubscribe=null;
+let supportMessagesUnsubscribe=null;
 
 const $=id=>document.getElementById(id);
 
@@ -354,6 +542,7 @@ function showAdmin(user){
  $("adminApp").style.display="block";
  $("adminInfo").textContent=user.email;
  loadAll();
+ listenToSupportChats();
 }
 
 function showLogin(){
@@ -363,6 +552,8 @@ function showLogin(){
 
 auth.onAuthStateChanged(async user=>{
  if(!user){
+  stopSupportListeners();
+  currentAdmin=null;
   showLogin();
   return;
  }
@@ -405,11 +596,13 @@ $("loginForm").addEventListener("submit",async e=>{
 });
 
 $("logoutBtn").addEventListener("click",async()=>{
+ stopSupportListeners();
  await auth.signOut();
+ currentAdmin=null;
  showLogin();
 });
 
-// NAVIGATION
+/* NAVIGATION */
 
 document.querySelectorAll("nav button").forEach(button=>{
  button.addEventListener("click",()=>{
@@ -421,7 +614,7 @@ document.querySelectorAll("nav button").forEach(button=>{
  });
 });
 
-// LOAD DATABASE
+/* LOAD DATABASE */
 
 async function loadAll(){
  try{
@@ -459,7 +652,7 @@ async function loadAll(){
  }
 }
 
-// MIGRATE OLD FREE PREDICTIONS
+/* MIGRATE OLD FREE PREDICTIONS */
 
 async function migrateFreePredictions(){
 
@@ -493,7 +686,7 @@ async function migrateFreePredictions(){
  }
 }
 
-// USERS
+/* USERS */
 
 function renderUsers(){
 
@@ -516,7 +709,7 @@ function renderUsers(){
 
 $("userSearch").addEventListener("input",renderUsers);
 
-// PAYMENTS
+/* PAYMENTS */
 
 function renderPayments(){
 
@@ -648,7 +841,7 @@ async function rejectPayment(id){
  }
 }
 
-// PREDICTIONS
+/* PREDICTIONS */
 
 $("predictionForm").addEventListener("submit",async e=>{
 
@@ -673,8 +866,6 @@ $("predictionForm").addEventListener("submit",async e=>{
 
   if(editingPredictionId){
 
-   // UPDATE EXISTING PREDICTION WITHOUT CHANGING ITS PUBLISHED STATUS
-
    await db.collection("predictions")
    .doc(editingPredictionId)
    .update({
@@ -689,8 +880,6 @@ $("predictionForm").addEventListener("submit",async e=>{
    notify("Prediction corrected successfully.");
 
   }else{
-
-   // PUBLISH NEW PREDICTION
 
    await db.collection("predictions").add({
 
@@ -720,7 +909,7 @@ $("predictionForm").addEventListener("submit",async e=>{
 
 });
 
-// EDIT EXISTING PREDICTION
+/* EDIT PREDICTION */
 
 function editPrediction(id){
 
@@ -761,14 +950,14 @@ function editPrediction(id){
  notify("Edit the prediction details and click Update Prediction.");
 }
 
-// CANCEL EDIT
+/* CANCEL EDIT */
 
 $("cancelEditBtn").addEventListener("click",()=>{
  resetPredictionForm();
  notify("Editing cancelled.");
 });
 
-// RESET FORM
+/* RESET FORM */
 
 function resetPredictionForm(){
 
@@ -782,7 +971,7 @@ function resetPredictionForm(){
 
 }
 
-// DISPLAY PREDICTIONS
+/* DISPLAY PREDICTIONS */
 
 function renderPredictions(){
 
@@ -852,7 +1041,7 @@ async function deletePrediction(id){
  }
 }
 
-// REFERRAL REWARDS
+/* REFERRAL REWARDS */
 
 function renderRewards(){
 
@@ -972,6 +1161,345 @@ async function approveReward(id){
 
  }
 }
+
+/* =====================================
+   SUPPORT CHAT ADMIN SYSTEM
+===================================== */
+
+/* Format Firestore timestamp */
+
+function chatDate(value){
+ if(!value)return "";
+
+ try{
+  const date=value.toDate?value.toDate():new Date(value);
+  if(isNaN(date.getTime()))return "";
+  return date.toLocaleString();
+ }catch(e){
+  return "";
+ }
+}
+
+/* Stop real-time listeners */
+
+function stopSupportListeners(){
+
+ if(supportChatsUnsubscribe){
+  supportChatsUnsubscribe();
+  supportChatsUnsubscribe=null;
+ }
+
+ if(supportMessagesUnsubscribe){
+  supportMessagesUnsubscribe();
+  supportMessagesUnsubscribe=null;
+ }
+
+ activeSupportUid=null;
+ allSupportChats=[];
+
+ if($("supportMessages")){
+  $("supportMessages").innerHTML=
+   '<p class="empty">No conversation selected.</p>';
+ }
+
+ if($("supportChatName")){
+  $("supportChatName").textContent="Select a conversation";
+ }
+
+ if($("supportChatEmail")){
+  $("supportChatEmail").textContent="Choose a member to view messages.";
+ }
+
+ if($("adminSupportInput")){
+  $("adminSupportInput").disabled=true;
+  $("adminSupportInput").value="";
+  $("adminSupportInput").placeholder="Select a conversation first...";
+ }
+
+ if($("supportSendBtn")){
+  $("supportSendBtn").disabled=true;
+ }
+}
+
+/* Start conversation listener */
+
+function listenToSupportChats(){
+
+ if(!currentAdmin)return;
+
+ if(supportChatsUnsubscribe){
+  supportChatsUnsubscribe();
+ }
+
+ supportChatsUnsubscribe=db.collection("supportChats")
+ .onSnapshot(snapshot=>{
+
+  allSupportChats=snapshot.docs.map(doc=>({
+   uid:doc.id,
+   ...doc.data()
+  }));
+
+  allSupportChats.sort((a,b)=>{
+   const aTime=a.updatedAt?.toMillis?.()||0;
+   const bTime=b.updatedAt?.toMillis?.()||0;
+   return bTime-aTime;
+  });
+
+  renderSupportChatList();
+
+ },error=>{
+
+  console.error("Support conversations error:",error);
+
+  $("supportChatList").innerHTML=
+   '<p class="empty">Could not load conversations. Check Firestore permissions.</p>';
+
+ });
+}
+
+/* Display conversation list */
+
+function renderSupportChatList(){
+
+ const container=$("supportChatList");
+ const search=($("supportSearch").value||"").toLowerCase();
+
+ const chats=allSupportChats.filter(chat=>{
+
+  const member=allUsers.find(u=>
+   (u.uid||u.id)===chat.uid
+  );
+
+  const name=chat.userName||chat.name||
+   member?.name||member?.fullName||"";
+
+  const email=chat.email||member?.email||"";
+
+  return [
+   name,
+   email,
+   chat.uid,
+   chat.lastMessage
+  ].join(" ").toLowerCase().includes(search);
+
+ });
+
+ if(!chats.length){
+  container.innerHTML=
+   '<p class="empty">No conversations found.</p>';
+  return;
+ }
+
+ container.innerHTML="";
+
+ chats.forEach(chat=>{
+
+  const member=allUsers.find(u=>
+   (u.uid||u.id)===chat.uid
+  );
+
+  const name=chat.userName||chat.name||
+   member?.name||member?.fullName||"Member";
+
+  const email=chat.email||member?.email||chat.uid;
+
+  const item=document.createElement("div");
+
+  item.className="support-user-item"+
+   (activeSupportUid===chat.uid?" active":"");
+
+  const title=document.createElement("strong");
+  title.textContent=name;
+
+  const last=document.createElement("small");
+  last.textContent=chat.lastMessage||"No messages yet";
+
+  const details=document.createElement("small");
+  details.textContent=email;
+
+  item.appendChild(title);
+  item.appendChild(last);
+  item.appendChild(details);
+
+  item.addEventListener("click",()=>{
+   openSupportConversation(chat.uid);
+  });
+
+  container.appendChild(item);
+
+ });
+}
+
+/* Search conversations */
+
+$("supportSearch").addEventListener("input",renderSupportChatList);
+
+/* Open selected conversation */
+
+function openSupportConversation(uid){
+
+ if(!currentAdmin)return;
+
+ activeSupportUid=uid;
+
+ if(supportMessagesUnsubscribe){
+  supportMessagesUnsubscribe();
+  supportMessagesUnsubscribe=null;
+ }
+
+ const chat=allSupportChats.find(c=>c.uid===uid);
+
+ const member=allUsers.find(u=>
+  (u.uid||u.id)===uid
+ );
+
+ const name=chat?.userName||chat?.name||
+  member?.name||member?.fullName||"Member";
+
+ const email=chat?.email||member?.email||uid;
+
+ $("supportChatName").textContent=name;
+ $("supportChatEmail").textContent=email+" | UID: "+uid;
+
+ $("adminSupportInput").disabled=false;
+ $("adminSupportInput").placeholder="Type your reply...";
+ $("supportSendBtn").disabled=false;
+
+ $("supportMessages").innerHTML=
+  '<p class="empty">Loading messages...</p>';
+
+ renderSupportChatList();
+
+ supportMessagesUnsubscribe=db.collection("supportChats")
+ .doc(uid)
+ .collection("messages")
+ .orderBy("createdAt","asc")
+ .onSnapshot(snapshot=>{
+
+  if(activeSupportUid!==uid)return;
+
+  const container=$("supportMessages");
+  container.innerHTML="";
+
+  if(snapshot.empty){
+   container.innerHTML=
+    '<p class="empty">No messages in this conversation yet.</p>';
+   return;
+  }
+
+  snapshot.forEach(doc=>{
+
+   const message=doc.data();
+
+   const isAdmin=message.sender==="admin";
+
+   const bubble=document.createElement("div");
+   bubble.className="support-message "+
+    (isAdmin?"admin":"member");
+
+   const text=document.createElement("div");
+
+   // textContent prevents HTML injection
+   text.textContent=message.text||message.message||"";
+
+   const time=document.createElement("small");
+
+   time.textContent=
+    (isAdmin?"You (Admin)":"Member")+
+    " • "+chatDate(message.createdAt);
+
+   bubble.appendChild(text);
+   bubble.appendChild(time);
+
+   container.appendChild(bubble);
+
+  });
+
+  container.scrollTop=container.scrollHeight;
+
+ },error=>{
+
+  console.error("Support messages error:",error);
+
+  $("supportMessages").innerHTML=
+   '<p class="empty">Unable to load messages. Check Firestore permissions.</p>';
+
+ });
+
+}
+
+/* Send admin reply */
+
+$("adminSupportForm").addEventListener("submit",async function(e){
+
+ e.preventDefault();
+
+ const input=$("adminSupportInput");
+ const button=$("supportSendBtn");
+
+ const messageText=input.value.trim();
+
+ if(!activeSupportUid){
+  notify("Select a member conversation first.");
+  return;
+ }
+
+ if(!messageText)return;
+
+ if(!currentAdmin||!verifyAdmin(currentAdmin)){
+  notify("Administrator session is invalid.");
+  return;
+ }
+
+ button.disabled=true;
+ button.textContent="Sending...";
+
+ try{
+
+  const chatRef=db.collection("supportChats")
+   .doc(activeSupportUid);
+
+  const messageRef=chatRef.collection("messages").doc();
+
+  const batch=db.batch();
+
+  batch.set(messageRef,{
+
+   text:messageText,
+   sender:"admin",
+   uid:currentAdmin.uid,
+   email:currentAdmin.email,
+   createdAt:firebase.firestore.FieldValue.serverTimestamp()
+
+  });
+
+  batch.set(chatRef,{
+
+   lastMessage:messageText,
+   updatedAt:firebase.firestore.FieldValue.serverTimestamp(),
+   status:"open",
+   adminEmail:currentAdmin.email
+
+  },{merge:true});
+
+  await batch.commit();
+
+  input.value="";
+
+ }catch(error){
+
+  console.error("Admin reply failed:",error);
+
+  notify("Message could not be sent: "+error.message);
+
+ }finally{
+
+  button.disabled=false;
+  button.textContent="Send Reply";
+
+ }
+
+});
 
 </script>
 
