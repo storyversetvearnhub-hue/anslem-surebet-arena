@@ -1,5 +1,4 @@
-name: Build SureBet Arena APK
-
+name: Build SureBet Arena APK 
 on: [push, workflow_dispatch]
 
 jobs:
