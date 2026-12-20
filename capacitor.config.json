@@ -1,10 +1,10 @@
 {
-"appId": "com.anslem.surebetarena",
-"appName": "Anslem SureBet Arena",
-"webDir": "www",
-"server": {
-"url": "https://storyversetvearnhub-hue.github.io/Storyverse-sure-prediction-/",
-"cleartext": false,
-"androidScheme": "https"
-}
+  "appId": "com.anslem.surebetarena",
+  "appName": "Anslem SureBet Arena",
+  "webDir": "www",
+  "server": {
+    "url": "https://storyversetvearnhub-hue.github.io/anslem-surebet-arena/",
+    "cleartext": false,
+    "androidScheme": "https"
+  }
 }
